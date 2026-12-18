@@ -12,6 +12,11 @@ namespace ArenaSurvivor
 
         private bool collected;
 
+        private void Awake()
+        {
+            GetComponent<Collider>().isTrigger = true;
+        }
+
         private void Reset()
         {
             Collider pickupCollider = GetComponent<Collider>();
