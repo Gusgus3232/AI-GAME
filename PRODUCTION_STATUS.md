@@ -24,7 +24,7 @@ Greybox vertical-slice integration tooling committed; user must run the Unity Ed
 ## Implementation committed
 - Added `ArenaSurvivor.IDamageable` damage contract.
 - Added reusable `Health` component with guarded damage/healing and one-shot death event.
-- Added camera-relative `PlayerMotor`; exposes `SetMoveInput(Vector2)` for future on-screen joystick UI and supports keyboard/gamepad development input.
+- Added camera-relative `PlayerMotor`; exposes `SetMoveInput(Vector2)` and is wired to the generated on-screen joystick; keyboard/gamepad input remains available for Editor testing.
 - Added `ThirdPersonCameraRig` with smoothed follow and explicit target assignment.
 - Added `EnemyChaser` melee pursuit archetype.
 - Added `AutoTargetWeapon` using a fixed-size `OverlapSphereNonAlloc` buffer and owner-self exclusion.
@@ -42,7 +42,7 @@ Greybox vertical-slice integration tooling committed; user must run the Unity Ed
 - Final player/enemy models, arena art, animation controllers, upgrade selection, run state, persistence, production menus, audio/VFX, ads, and remove-ads purchase flow remain unimplemented.
 - Enemy collision/attack balance, target layers, CharacterController dimensions, and camera tuning require scene setup and Play Mode validation.
 - Auto weapon currently applies damage directly without projectile/impact presentation; intentional for the first combat logic slice.
-- User reports the initial gameplay foundation compiles. The latest EnemyChaser refactor and progression/pickup additions have not yet been independently compiled or Play Mode tested.
+- The user-reported compile result applies to the earlier gameplay foundation only. All newly committed integration scripts still require a fresh Unity compile and Play Mode validation.
 
 ## Roadmap
 1. Establish and maintain this source-of-truth documentation.
