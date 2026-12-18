@@ -18,7 +18,23 @@ _Last updated: 2026-12-17_
 - Unity Editor access, local filesystem access, compilation, Play Mode, Android build, and device performance have not been verified.
 
 ## Current phase
-Pre-production / project foundation.
+Playable vertical-slice foundation — code scaffolding committed; scene integration and validation pending.
+
+## Implementation committed
+- Added `ArenaSurvivor.IDamageable` damage contract.
+- Added reusable `Health` component with guarded damage/healing and one-shot death event.
+- Added camera-relative `PlayerMotor`; exposes `SetMoveInput(Vector2)` for future on-screen joystick UI and supports keyboard/gamepad development input.
+- Added `ThirdPersonCameraRig` with smoothed follow and explicit target assignment.
+- Added `EnemyChaser` melee pursuit archetype.
+- Added `AutoTargetWeapon` using a fixed-size `OverlapSphereNonAlloc` buffer and owner-self exclusion.
+- Added stable Unity .meta files for new scripts and folders.
+
+## Integration status / known gaps
+- These are foundational components, not yet wired into a playable scene or prefabs.
+- Player/enemy models, arena art, animation controllers, mobile joystick UI, wave director, XP/upgrades, run state, persistence, menus, audio/VFX, ads, and remove-ads purchase flow remain unimplemented.
+- Enemy collision/attack balance, target layers, CharacterController dimensions, and camera tuning require scene setup and Play Mode validation.
+- Auto weapon currently applies damage directly without projectile/impact presentation; intentional for the first combat logic slice.
+- No runtime compilation or Unity validation has been performed.
 
 ## Roadmap
 1. Establish and maintain this source-of-truth documentation.
@@ -56,6 +72,7 @@ See docs/ASSET_REGISTER.md. No assets have been approved or registered yet.
 |---|---|---|
 | Repository discovery | PASS | AI-GAME found through installed GitHub repositories |
 | Repository tree read | PASS | main recursive tree fetched |
+| Initial gameplay scripts committed | PASS (repository write/read) | Health, damage contract, player motor, camera rig, chaser enemy, auto-target weapon |
 | Unity project open | NOT RUN | No Unity Editor session available through GitHub connector |
 | Script compilation | NOT RUN | |
 | Play Mode gameplay | NOT RUN | |
@@ -67,4 +84,4 @@ See docs/ASSET_REGISTER.md. No assets have been approved or registered yet.
 ## Blockers / constraints
 - GitHub repository access does not provide a running Unity Editor or Android build environment.
 - User imports approved free Asset Store assets case-by-case.
-- A successful GitHub file write must be confirmed before treating repository documentation as committed.
+- GitHub writes now succeed; gameplay scripts and metadata are committed. Unity compilation and scene integration still require a Unity Editor environment.
