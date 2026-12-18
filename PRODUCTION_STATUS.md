@@ -14,8 +14,9 @@ _Last updated: 2026-12-17_
 - GitHub connector repository discovery succeeded for Gusgus3232/AI-GAME.
 - Read access succeeded: recursive Git tree for main was returned.
 - The repository contains a Unity project structure with Assets, Packages, and ProjectSettings.
-- GitHub write access has not yet been tested in this session.
-- Unity Editor access, local filesystem access, compilation, Play Mode, Android build, and device performance have not been verified.
+- GitHub write access is verified; gameplay code and Unity metadata have been committed and read back.
+- User reports that the initial gameplay foundation compiles in their Unity Editor. This is a user-reported check; no independent Editor/CI run is available through the GitHub connector.
+- Play Mode, Android build, and physical-device performance remain unverified.
 
 ## Current phase
 Playable vertical-slice foundation — code scaffolding committed; scene integration and validation pending.
@@ -27,22 +28,25 @@ Playable vertical-slice foundation — code scaffolding committed; scene integra
 - Added `ThirdPersonCameraRig` with smoothed follow and explicit target assignment.
 - Added `EnemyChaser` melee pursuit archetype.
 - Added `AutoTargetWeapon` using a fixed-size `OverlapSphereNonAlloc` buffer and owner-self exclusion.
+- Refactored `EnemyChaser` to combine horizontal movement and gravity into one `CharacterController.Move` call per frame.
+- Added `PlayerProgression` for run-scoped XP, escalating level thresholds, overflow-safe XP accumulation, and level/XP events.
+- Added `ExperiencePickup` for one-shot trigger-based XP collection; it configures its collider as a trigger at runtime.
 - Added stable Unity .meta files for new scripts and folders.
 
 ## Integration status / known gaps
 - These are foundational components, not yet wired into a playable scene or prefabs.
-- Player/enemy models, arena art, animation controllers, mobile joystick UI, wave director, XP/upgrades, run state, persistence, menus, audio/VFX, ads, and remove-ads purchase flow remain unimplemented.
+- Player/enemy models, arena art, animation controllers, mobile joystick UI, wave director, upgrade selection, run state, persistence, menus, audio/VFX, ads, and remove-ads purchase flow remain unimplemented.
 - Enemy collision/attack balance, target layers, CharacterController dimensions, and camera tuning require scene setup and Play Mode validation.
 - Auto weapon currently applies damage directly without projectile/impact presentation; intentional for the first combat logic slice.
-- No runtime compilation or Unity validation has been performed.
+- User reports the initial gameplay foundation compiles. The latest EnemyChaser refactor and progression/pickup additions have not yet been independently compiled or Play Mode tested.
 
 ## Roadmap
 1. Establish and maintain this source-of-truth documentation.
 2. Audit project settings, scenes, input actions, package versions, and build configuration.
 3. Define the gameplay architecture and folder structure without disrupting existing Unity assets.
 4. Identify required free Unity Asset Store assets; verify free status and licensing and present them to the user for case-by-case import.
-5. Implement a playable vertical slice: player movement/camera, arena, one enemy, combat, health/death, and wave loop.
-6. Add enemy archetypes, weapons, XP/leveling, upgrades, and run progression.
+5. Complete a playable vertical slice: player movement/camera, arena, one enemy, combat, health/death, XP collection, and a wave loop.
+6. Add enemy archetypes, weapon variants, upgrade selection, and run progression.
 7. Add menus, HUD, pause/results flows, persistence, audio, and VFX.
 8. Profile and optimize for low-/mid-range Android.
 9. Run quality gates, produce Android build if the environment permits, and document release blockers.
@@ -73,8 +77,9 @@ See docs/ASSET_REGISTER.md. No assets have been approved or registered yet.
 | Repository discovery | PASS | AI-GAME found through installed GitHub repositories |
 | Repository tree read | PASS | main recursive tree fetched |
 | Initial gameplay scripts committed | PASS (repository write/read) | Health, damage contract, player motor, camera rig, chaser enemy, auto-target weapon |
+| XP progression scripts committed | PASS (repository write/read) | PlayerProgression and ExperiencePickup; fresh compile/Play Mode check pending |
 | Unity project open | NOT RUN | No Unity Editor session available through GitHub connector |
-| Script compilation | NOT RUN | |
+| Initial gameplay foundation compilation | USER-REPORTED PASS | User reports the initial scripts compile; latest changes still need a fresh compile. |
 | Play Mode gameplay | NOT RUN | |
 | Save/load verification | NOT RUN | |
 | Android build | NOT RUN | |
@@ -84,4 +89,4 @@ See docs/ASSET_REGISTER.md. No assets have been approved or registered yet.
 ## Blockers / constraints
 - GitHub repository access does not provide a running Unity Editor or Android build environment.
 - User imports approved free Asset Store assets case-by-case.
-- GitHub writes now succeed; gameplay scripts and metadata are committed. Unity compilation and scene integration still require a Unity Editor environment.
+- GitHub writes now succeed; gameplay scripts and metadata are committed. User reports the initial foundation compiles; each subsequent code slice still needs a fresh Editor compile and scene/Play Mode validation.
