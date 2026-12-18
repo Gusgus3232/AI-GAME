@@ -19,7 +19,7 @@ _Last updated: 2026-12-17_
 - Play Mode, Android build, and physical-device performance remain unverified.
 
 ## Current phase
-Playable vertical-slice foundation — code scaffolding committed; scene integration and validation pending.
+Greybox vertical-slice integration tooling committed; user must run the Unity Editor setup command to generate the scene and validate it.
 
 ## Implementation committed
 - Added `ArenaSurvivor.IDamageable` damage contract.
@@ -31,11 +31,15 @@ Playable vertical-slice foundation — code scaffolding committed; scene integra
 - Refactored `EnemyChaser` to combine horizontal movement and gravity into one `CharacterController.Move` call per frame.
 - Added `PlayerProgression` for run-scoped XP, escalating level thresholds, overflow-safe XP accumulation, and level/XP events.
 - Added `ExperiencePickup` for one-shot trigger-based XP collection; it configures its collider as a trigger at runtime.
+- Added `ArenaWaveSpawner` for escalating enemy waves and XP drops on enemy death.
+- Added `MobileJoystick` touch input and `ArenaHUD` for health, XP, level, wave, and enemy-count display.
+- Added `ArenaSceneSetup` Editor utility. Menu command: `Arena Survivor > Build Greybox Vertical Slice`. It creates the scene, player/enemy/pickup prefabs, camera, touch joystick, HUD, wave director, materials, Enemy layer, and build-settings entry.
 - Added stable Unity .meta files for new scripts and folders.
 
 ## Integration status / known gaps
-- These are foundational components, not yet wired into a playable scene or prefabs.
-- Player/enemy models, arena art, animation controllers, mobile joystick UI, wave director, upgrade selection, run state, persistence, menus, audio/VFX, ads, and remove-ads purchase flow remain unimplemented.
+- The scene integration tool is committed but has not yet been run inside Unity. The generated scene and prefabs do not exist in the repository until the user runs the menu command and commits the generated assets.
+- Generated capsule/sphere/cube meshes and flat materials are explicitly temporary greybox proxies for integration testing, not approved final game art. Replace them with user-approved free Unity Asset Store assets.
+- Final player/enemy models, arena art, animation controllers, upgrade selection, run state, persistence, production menus, audio/VFX, ads, and remove-ads purchase flow remain unimplemented.
 - Enemy collision/attack balance, target layers, CharacterController dimensions, and camera tuning require scene setup and Play Mode validation.
 - Auto weapon currently applies damage directly without projectile/impact presentation; intentional for the first combat logic slice.
 - User reports the initial gameplay foundation compiles. The latest EnemyChaser refactor and progression/pickup additions have not yet been independently compiled or Play Mode tested.
@@ -45,11 +49,12 @@ Playable vertical-slice foundation — code scaffolding committed; scene integra
 2. Audit project settings, scenes, input actions, package versions, and build configuration.
 3. Define the gameplay architecture and folder structure without disrupting existing Unity assets.
 4. Identify required free Unity Asset Store assets; verify free status and licensing and present them to the user for case-by-case import.
-5. Complete a playable vertical slice: player movement/camera, arena, one enemy, combat, health/death, XP collection, and a wave loop.
-6. Add enemy archetypes, weapon variants, upgrade selection, and run progression.
-7. Add menus, HUD, pause/results flows, persistence, audio, and VFX.
-8. Profile and optimize for low-/mid-range Android.
-9. Run quality gates, produce Android build if the environment permits, and document release blockers.
+5. Generate and validate the greybox vertical slice through `Arena Survivor > Build Greybox Vertical Slice`; fix any compile/setup/Play Mode defects.
+6. Replace greybox proxies with approved free Asset Store character, enemy, and arena assets.
+7. Add enemy archetypes, weapon variants, upgrade selection, and run progression.
+8. Add menus, pause/results flows, persistence, audio, and VFX.
+9. Profile and optimize for low-/mid-range Android.
+10. Run quality gates, produce Android build if the environment permits, and document release blockers.
 
 ## Proposed folder organization
 Adapt to the existing project rather than blindly moving files:
@@ -78,7 +83,9 @@ See docs/ASSET_REGISTER.md. No assets have been approved or registered yet.
 | Repository tree read | PASS | main recursive tree fetched |
 | Initial gameplay scripts committed | PASS (repository write/read) | Health, damage contract, player motor, camera rig, chaser enemy, auto-target weapon |
 | XP progression scripts committed | PASS (repository write/read) | PlayerProgression and ExperiencePickup; fresh compile/Play Mode check pending |
-| Unity project open | NOT RUN | No Unity Editor session available through GitHub connector |
+| Greybox scene integration tooling committed | PASS (repository write/read) | Editor generator and runtime wave/HUD/joystick scripts; must run in Unity Editor |
+| Unity project open | USER CONFIRMED | User reports initial project opens and initial gameplay foundation compiles |
+| Greybox scene generation | NOT RUN | User must run the Editor menu command |
 | Initial gameplay foundation compilation | USER-REPORTED PASS | User reports the initial scripts compile; latest changes still need a fresh compile. |
 | Play Mode gameplay | NOT RUN | |
 | Save/load verification | NOT RUN | |
@@ -87,6 +94,6 @@ See docs/ASSET_REGISTER.md. No assets have been approved or registered yet.
 | APK/AAB delivery | NOT AVAILABLE YET | |
 
 ## Blockers / constraints
-- GitHub repository access does not provide a running Unity Editor or Android build environment.
+- GitHub repository access does not provide a running Unity Editor or Android build environment; the scene generator must be executed locally.
 - User imports approved free Asset Store assets case-by-case.
 - GitHub writes now succeed; gameplay scripts and metadata are committed. User reports the initial foundation compiles; each subsequent code slice still needs a fresh Editor compile and scene/Play Mode validation.
