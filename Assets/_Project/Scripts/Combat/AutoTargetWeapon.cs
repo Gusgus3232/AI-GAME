@@ -42,6 +42,8 @@ namespace ArenaSurvivor
                 if (hit == null) continue;
                 IDamageable candidate = hit.GetComponentInParent<IDamageable>();
                 if (candidate == null || !candidate.IsAlive) continue;
+                // Never acquire a damageable component on this weapon's own actor.
+                if (candidate is Component candidateComponent && candidateComponent.transform.root == transform.root) continue;
                 float sqrDistance = (candidate is Component component)
                     ? (component.transform.position - firingOrigin.position).sqrMagnitude
                     : (hit.transform.position - firingOrigin.position).sqrMagnitude;
