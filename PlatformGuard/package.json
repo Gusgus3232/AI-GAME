@@ -1,0 +1,1 @@
+{"name":"com.platformguard.configuration-analyzer","version":"0.1.0","displayName":"PlatformGuard - Configuration Analyzer","description":"Read-only Unity player configuration analysis, snapshot comparison and build readiness reports.","unity":"2022.3","keywords":["platform","configuration","build","analysis","editor"],"author":{"name":"PlatformGuard"}}
