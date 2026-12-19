@@ -19,11 +19,9 @@ namespace PlatformGuard {
     }
     if(GUILayout.Button("Load Snapshot")) Load();
    }
-   if(result!=null) {
-    using(new EditorGUILayout.HorizontalScope()) {
-     if(GUILayout.Button("Export Diagnostics")) ExportDiagnostics();
-     GUILayout.Label("Local history: "+SnapshotHistory.Count+" snapshots",EditorStyles.miniLabel);
-    }
+   if(result!=null) using(new EditorGUILayout.HorizontalScope()) {
+    if(GUILayout.Button("Export Diagnostics")) ExportDiagnostics();
+    GUILayout.Label("Local history: "+SnapshotHistory.Count+" snapshots",EditorStyles.miniLabel);
    }
    tab=GUILayout.Toolbar(tab,new[]{"Health","Findings","Compare","Diagnostics"});
    scroll=EditorGUILayout.BeginScrollView(scroll);
@@ -42,8 +40,9 @@ namespace PlatformGuard {
   void Load() {
    string path=EditorUtility.OpenFilePanel("Load PlatformGuard snapshot",Application.dataPath,"json"); if(string.IsNullOrEmpty(path)) return;
    try {
-    previous=SnapshotStorage.Load(path);
+    var loaded=SnapshotStorage.Load(path);
     if(result==null) Scan();
+    previous=loaded;
     tab=2;
    } catch(Exception ex) { EditorUtility.DisplayDialog("Could not load snapshot",ex.Message,"OK"); }
   }
@@ -66,7 +65,7 @@ namespace PlatformGuard {
    if(previous!=null) {
     var oldResult=new AnalysisResult { snapshot=previous,findings=ConfigurationValidator.Validate(previous) };
     var regression=RegressionAnalyzer.Compare(result,oldResult);
-    EditorGUILayout.HelpBox("Since the previous local scan: "+regression.newFindings+" new findings, "+regression.resolvedFindings+" resolved.",regression.newFindings>0?MessageType.Warning:MessageType.Info);
+    EditorGUILayout.HelpBox("Since the baseline: "+regression.newFindings+" new findings, "+regression.resolvedFindings+" resolved.",regression.newFindings>0?MessageType.Warning:MessageType.Info);
    }
    EditorGUILayout.LabelField("Platform availability",EditorStyles.boldLabel);
    foreach(var p in s.platforms) { var m=p.settings.FirstOrDefault(x=>x.key=="module"); EditorGUILayout.LabelField(p.platformName+" — "+(m==null?"Unknown":m.value),EditorStyles.wordWrappedLabel); }
