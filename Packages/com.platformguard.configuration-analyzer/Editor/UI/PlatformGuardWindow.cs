@@ -50,7 +50,8 @@ namespace PlatformGuard {
    var s=result.snapshot; var health=HealthAnalyzer.Calculate(result);
    EditorGUILayout.BeginVertical("box");
    EditorGUILayout.LabelField("Project health",EditorStyles.boldLabel);
-   EditorGUILayout.LabelField(health.score+"/100 — "+health.status,EditorStyles.largeLabel);
+   EditorGUILayout.LabelField(health.inspectedPlatforms==0?"Not enough platform data to calculate health":health.score+"/100 — "+health.status,EditorStyles.largeLabel);
+   EditorGUILayout.LabelField("Inspection coverage: "+health.inspectedPlatforms+"/"+health.totalPlatforms+" platforms ("+health.coveragePercent+"%)",EditorStyles.miniLabel);
    EditorGUILayout.LabelField("Health is a rule-based indicator, not a guarantee that a build will succeed.",EditorStyles.wordWrappedMiniLabel);
    EditorGUILayout.EndVertical();
    EditorGUILayout.LabelField("Project: "+s.projectName);
@@ -58,8 +59,8 @@ namespace PlatformGuard {
    using(new EditorGUILayout.HorizontalScope()) { Metric("Platforms",s.platforms.Count.ToString()); Metric("Errors",result.findings.Count(x=>x.severity==FindingSeverity.Error).ToString()); Metric("Warnings",result.findings.Count(x=>x.severity==FindingSeverity.Warning).ToString()); }
    foreach(var p in health.platforms) {
     EditorGUILayout.BeginVertical("box");
-    EditorGUILayout.LabelField(p.platformName+" — "+p.status+" ("+p.score+"/100)",EditorStyles.boldLabel);
-    EditorGUILayout.LabelField("Errors: "+p.errors+" | Warnings: "+p.warnings+" | Info: "+p.infos,EditorStyles.miniLabel);
+    EditorGUILayout.LabelField(p.platformName+" — "+(p.inspected?p.status+" ("+p.score+"/100)":"Not Inspected"),EditorStyles.boldLabel);
+    EditorGUILayout.LabelField(p.inspected?"Errors: "+p.errors+" | Warnings: "+p.warnings+" | Info: "+p.infos:"Build module unavailable; no health score assigned.",EditorStyles.miniLabel);
     EditorGUILayout.EndVertical();
    }
    if(previous!=null) {
