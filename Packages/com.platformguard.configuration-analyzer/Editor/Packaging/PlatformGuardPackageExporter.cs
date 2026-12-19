@@ -43,6 +43,16 @@ namespace PlatformGuard.Editor.Packaging
                 FileUtil.CopyFileOrDirectory(SourcePath, StagingPath);
                 AssetDatabase.Refresh();
 
+                // The exporter is a publisher-side utility. Keep it in the
+                // developer project, but remove it from the staged customer
+                // package before creating the .unitypackage.
+                string exporterToolsPath = Path.Combine(StagingPath, "Editor/Packaging");
+                if (AssetDatabase.IsValidFolder(exporterToolsPath))
+                {
+                    AssetDatabase.DeleteAsset(exporterToolsPath);
+                    AssetDatabase.Refresh();
+                }
+
                 AssetDatabase.ExportPackage(
                     StagingPath,
                     outputPath,
