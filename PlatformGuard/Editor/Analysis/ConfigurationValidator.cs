@@ -2,8 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 namespace PlatformGuard {
- internal static class ConfigurationValidator {
-  internal static List<ConfigurationFinding> Validate(ConfigurationSnapshot snapshot) {
+ public static class ConfigurationValidator {
+  public static List<ConfigurationFinding> Validate(ConfigurationSnapshot snapshot) {
    var result=new List<ConfigurationFinding>();
    if(snapshot==null||snapshot.platforms==null) { result.Add(Make("snapshot.invalid","","Snapshot unavailable","No configuration snapshot was supplied.",FindingSeverity.Error,"Run a new scan.")); return result; }
    foreach(var p in snapshot.platforms) {
