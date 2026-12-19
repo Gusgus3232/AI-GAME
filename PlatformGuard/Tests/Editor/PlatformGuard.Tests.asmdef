@@ -1,0 +1,1 @@
+{"name":"PlatformGuard.Tests","rootNamespace":"PlatformGuard.Tests","references":["PlatformGuard.Editor"],"includePlatforms":["Editor"],"optionalUnityReferences":["TestAssemblies"],"autoReferenced":false}
