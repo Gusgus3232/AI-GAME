@@ -12,16 +12,20 @@ namespace PlatformGuard {
     var snapshot=ConfigurationScanner.Scan();
     var p=snapshot.platforms.FirstOrDefault(x=>Matches(x.platformId,report.summary.platform));
     if(p==null) { Debug.LogWarning("[PlatformGuard] No configuration profile matched build target "+report.summary.platform+"."); return; }
-    var current=new AnalysisResult { snapshot=new ConfigurationSnapshot { projectName=snapshot.projectName,unityVersion=snapshot.unityVersion,platforms=new System.Collections.Generic.List<PlatformConfiguration>{p} },findings=ConfigurationValidator.Validate(new ConfigurationSnapshot { projectName=snapshot.projectName,unityVersion=snapshot.unityVersion,platforms=new System.Collections.Generic.List<PlatformConfiguration>{p} }) };
+    var targetSnapshot=new ConfigurationSnapshot { projectName=snapshot.projectName,unityVersion=snapshot.unityVersion,platforms=new System.Collections.Generic.List<PlatformConfiguration>{p} };
+    var current=new AnalysisResult { snapshot=targetSnapshot,findings=ConfigurationValidator.Validate(targetSnapshot) };
     foreach(var f in current.findings) {
      string message="[PlatformGuard] "+f.severity+" "+f.title+": "+f.message+" Evidence: "+f.evidence+" Recommendation: "+f.recommendation;
      if(f.severity==FindingSeverity.Error) Debug.LogError(message); else if(f.severity==FindingSeverity.Warning) Debug.LogWarning(message); else Debug.Log(message);
     }
     var baseline=SnapshotHistory.LoadLatest();
-    if(baseline!=null) {
-     var baselineResult=new AnalysisResult { snapshot=baseline,findings=ConfigurationValidator.Validate(baseline) };
+    var baselinePlatform=baseline?.platforms?.FirstOrDefault(x=>x.platformId==p.platformId);
+    if(baselinePlatform!=null) {
+     var baselineSnapshot=new ConfigurationSnapshot { projectName=baseline.projectName,unityVersion=baseline.unityVersion,platforms=new System.Collections.Generic.List<PlatformConfiguration>{baselinePlatform} };
+     var baselineResult=new AnalysisResult { snapshot=baselineSnapshot,findings=ConfigurationValidator.Validate(baselineSnapshot) };
      var regression=RegressionAnalyzer.Compare(current,baselineResult);
-     if(regression.newFindings>0) Debug.LogWarning("[PlatformGuard] Build target has "+regression.newFindings+" new advisory finding(s) compared with the latest local snapshot.");
+     Debug.Log("[PlatformGuard] Target baseline comparison: "+regression.newFindings+" new, "+regression.resolvedFindings+" resolved findings.");
+     foreach(var f in regression.introduced) Debug.LogWarning("[PlatformGuard] New finding: "+f.title+" — "+f.message);
     }
     SnapshotHistory.Save(snapshot);
     Debug.Log("[PlatformGuard] Pre-build analysis complete. Findings are advisory; build blocking is disabled.");
@@ -37,5 +41,5 @@ namespace PlatformGuard {
     default: return false;
    }
   }
- }
+ } 
 }
