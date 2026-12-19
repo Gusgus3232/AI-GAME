@@ -24,3 +24,4 @@ Windows and macOS share Unity's Standalone BuildTargetGroup, so their shared set
 
 ## Verification
 Run the PlatformGuard EditMode tests in Unity Test Runner. This update has not yet been compiled or executed in Unity. Verify in Unity 6.3.10f1 and Unity 2022.3 LTS before publishing.
+\n\n## Health scores and inspection coverage\nHealth scores are calculated only for platforms whose build module is installed and whose configuration is inspectable. Platforms without an installed module are labeled **Not Inspected**, receive no numeric score, and are excluded from the overall average. Informational findings are displayed but do not reduce the score. The overall score is the average of inspected platform scores; inspection coverage is shown separately as inspected platforms divided by total platforms. If no platform is inspected, the overall status is **Unknown** and no health score is presented as a valid measurement.\n
