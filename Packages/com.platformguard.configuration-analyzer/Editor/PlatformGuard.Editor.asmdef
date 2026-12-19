@@ -1,1 +1,14 @@
-{"name":"PlatformGuard.Editor","rootNamespace":"PlatformGuard","references":[],"includePlatforms":["Editor"],"excludePlatforms":[],"allowUnsafeCode":false,"overrideReferences":false,"precompiledReferences":[],"autoReferenced":true,"defineConstraints":[],"versionDefines":[],"noEngineReferences":false}
+{
+ "name":"PlatformGuard.Editor",
+ "rootNamespace":"PlatformGuard",
+ "references":[],
+ "includePlatforms":["Editor"],
+ "excludePlatforms":[],
+ "allowUnsafeCode":false,
+ "overrideReferences":false,
+ "precompiledReferences":[],
+ "autoReferenced":true,
+ "defineConstraints":[],
+ "versionDefines":[],
+ "noEngineReferences":false
+}
