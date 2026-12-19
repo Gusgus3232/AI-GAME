@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.1
+- Corrected health scoring: informational findings no longer reduce scores.
+- Excluded platforms without installed build modules from health scoring.
+- Added an explicit Not Inspected platform status and inspection coverage percentage.
+- Overall health now averages inspected platforms only; no inspected platforms yields Unknown.
+- Updated the UI and HTML report to show coverage and omit scores for uninspected platforms.
+- Added regression tests for unavailable platforms, zero inspection coverage and informational findings.
+
 ## 0.2.0
 - Added an extensible validation rule API with registration and removal of custom rules.
 - Added evidence and confidence metadata to findings.
