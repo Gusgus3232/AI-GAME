@@ -1,8 +1,8 @@
 {
  "name":"com.platformguard.configuration-analyzer",
- "version":"0.2.0",
+ "version":"0.2.1",
  "displayName":"PlatformGuard - Configuration Analyzer",
- "description":"Read-only Unity player configuration analysis, extensible validation rules, health scoring, regression detection, snapshot history and build diagnostics.",
+ "description":"Read-only Unity player configuration analysis, extensible validation rules, coverage-aware health scoring, regression detection, snapshot history and build diagnostics.",
  "unity":"2022.3",
  "keywords":["platform","configuration","build","analysis","editor","validation","regression"],
  "author":{"name":"PlatformGuard"}
